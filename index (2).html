@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어 학습유형 테스트 - English Flight Type</title>
+<meta name="claude:search" content="영어 공부 스타일을 20개 질문으로 알아보는 MBTI풍 학습유형 테스트입니다. 눈/귀, 혼자/함께, 원리/경험, 계획/즉흥 네 축으로 16가지 비행사 유형 중 하나를 알려주고 맞춤 공부법을 제안합니다. 항공 조종석 느낌의 어두운 남색 화면입니다.">
+<style>
+:root{--bg:#0b1630;--bg2:#12214a;--card:#16264f;--line:#2a3d73;--tx:#eef3ff;--mut:#9fb0d9;--acc:#ffb703;--acc2:#4cc9f0;--ok:#80ed99}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#1c3270 0%,var(--bg) 60%) fixed;color:var(--tx);min-height:100vh;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+h1{font-size:28px;margin:8px 0 6px;line-height:1.3}
+h2{font-size:20px;margin:0 0 10px}
+.mut{color:var(--mut)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;font-size:17px;font-weight:700;cursor:pointer;background:var(--acc);color:#1a1a1a;margin-top:16px;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.axes div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.hide{display:none}
+.prog{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s}
+.qn{font-size:13px;color:var(--mut);margin-bottom:16px;display:flex;justify-content:space-between}
+.q{font-size:20px;font-weight:700;margin:0 0 16px;line-height:1.45}
+.opt{display:block;width:100%;text-align:left;background:var(--bg2);color:var(--tx);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;font-size:16px;cursor:pointer;font-family:inherit;line-height:1.5}
+.opt:hover,.opt:focus-visible{border-color:var(--acc2);outline:none}
+.opt.sel{border-color:var(--acc);background:#243a75}
+.back{background:none;border:0;color:var(--mut);cursor:pointer;font-size:14px;padding:4px 0;font-family:inherit}
+.code{font-size:44px;font-weight:800;letter-spacing:.18em;color:var(--acc);margin:0}
+.emoji{font-size:56px}
+.art{margin:6px 0 8px}.art svg{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line)}
+.res-head{text-align:center}
+.sec{margin-top:22px}
+.sec h3{font-size:16px;margin:0 0 8px;color:var(--acc2)}
+.sec ul{margin:0;padding-left:20px}
+.sec li{margin-bottom:4px}
+.bar{margin:10px 0}
+.bar .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.bar .t{height:12px;background:var(--bg2);border-radius:99px;overflow:hidden;display:flex}
+.bar .t i{display:block;height:100%}
+.bar .t i:first-child{background:var(--acc2)}
+.bar .t i:last-child{background:var(--acc)}
+.phrase{background:var(--bg2);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px}
+.phrase b{font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.grid div.me{border-color:var(--acc);background:#243a75}
+.grid b{color:var(--acc)}
+.toast{font-size:14px;color:var(--ok);text-align:center;min-height:20px;margin-top:8px}
+textarea.cp{width:100%;height:90px;background:var(--bg2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px;font-family:inherit;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="intro" class="card">
+  <span class="tag">ENGLISH FLIGHT TYPE</span>
+  <div class="emoji">✈️</div>
+  <h1>나의 영어 학습유형은?<br>영어 비행 유형 테스트</h1>
+  <p class="mut">10개 질문에 직감대로 답하면, 16가지 비행사 유형 중 나에게 맞는 영어 공부법을 찾아줘요. 정답은 없어요. 1분이면 끝!</p>
+  <div class="axes">
+    <div>👁️ 눈 <b>V</b> ↔ 귀 <b>A</b><br><span class="mut">어떻게 받아들여?</span></div>
+    <div>🧑 혼자 <b>S</b> ↔ 함께 <b>G</b><br><span class="mut">누구와 공부해?</span></div>
+    <div>🧩 원리 <b>L</b> ↔ 경험 <b>E</b><br><span class="mut">어떻게 익혀?</span></div>
+    <div>🗓️ 계획 <b>P</b> ↔ 흐름 <b>F</b><br><span class="mut">어떻게 움직여?</span></div>
+  </div>
+  <button class="btn" id="startBtn">탑승 시작하기</button>
+</section>
+
+<section id="quiz" class="card hide">
+  <div class="prog"><i id="progBar"></i></div>
+  <div class="qn"><span id="qnum"></span><button class="back" id="backBtn">← 이전 질문</button></div>
+  <p class="q" id="qtext"></p>
+  <div id="opts"></div>
+</section>
+
+<section id="result" class="card hide"></section>
+
+</div>
+
+<script>
+// 축: 0 V/A, 1 S/G, 2 L/E, 3 P/F  — a: 앞 글자, b: 뒤 글자
+const AX = [["V","A"],["S","G"],["L","E"],["P","F"]];
+const AXN = [["눈으로 보는 학습자","귀로 듣는 학습자"],["혼자 집중형","함께 성장형"],["원리 분석형","경험 체득형"],["계획 설계형","흐름 몰입형"]];
+const Q_ALL = [
+ [0,"새 영어 단어를 외울 때 나는?","단어장이나 카드를 눈으로 보며 외운다","소리 내어 읽고 발음을 들으며 외운다"],
+ [0,"영어 영상을 볼 때 더 편한 쪽은?","자막을 켜고 글자를 읽으며 본다","자막 없이 소리에 집중해서 들어 본다"],
+ [0,"새 표현을 배울 때 더 오래 남는 것은?","글로 적힌 문장을 눈으로 확인할 때","누군가 말해 주는 걸 귀로 들었을 때"],
+ [0,"이동 시간에 영어를 한다면?","영어 기사나 웹툰, 짧은 글을 읽는다","영어 노래나 팟캐스트를 듣는다"],
+ [0,"시험 대비 공부는?","교재를 읽고 정리 노트를 만든다","내용을 녹음해서 반복해 듣는다"],
+ [1,"모르는 문제가 나오면?","혼자 끝까지 파고들어 해결한다","친구에게 물어보고 같이 풀어 본다"],
+ [1,"영어 발표나 말하기 활동에서 나는?","혼자 준비해서 내 몫을 발표하는 게 편하다","팀으로 역할을 나눠서 하는 게 편하다"],
+ [1,"집중이 잘 되는 공간은?","조용하고 나만의 공간","친구들과 함께 있는 공간"],
+ [1,"영어 게임이나 퀴즈를 한다면?","혼자 내 기록을 깨는 게 재밌다","팀 대항전이 더 재밌다"],
+ [1,"새로 배운 표현을 써 보는 방법은?","혼자 써 보며 확인한다","친구와 대화하며 써먹어 본다"],
+ [2,"영어 문법을 배울 때 나는?","규칙을 이해한 뒤 문장을 만든다","많이 보고 말하다 보면 감이 온다"],
+ [2,"문제를 틀렸을 때 나는?","왜 틀렸는지 원리를 찾아본다","정답을 확인하고 바로 다시 해 본다"],
+ [2,"영어 매뉴얼이나 설명서를 읽을 때?","모르는 단어와 문장 구조를 하나씩 분석한다","대략 흐름을 잡고 그림과 상황으로 이해한다"],
+ [2,"새 단어를 익히는 방법은?","품사와 어원, 비슷한 단어끼리 정리한다","문장이나 상황 속에서 자연스럽게 익힌다"],
+ [2,"외국인을 만나면?","문장을 머릿속에서 맞춰 본 뒤 말한다","틀려도 일단 말부터 해 본다"],
+ [3,"공부 계획을 세운다면?","요일별로 계획을 세우고 체크한다","그날의 기분과 상황에 따라 정한다"],
+ [3,"시험이 다가오면?","2주 전부터 나눠서 준비한다","가까워졌을 때 집중력을 폭발시킨다"],
+ [3,"수행평가나 과제는?","마감 전에 미리 끝내 놓는다","마감이 임박해야 몰입이 된다"],
+ [3,"영어 공부 도구는?","플래너나 앱의 연속 학습 기록","끌리는 영상이나 콘텐츠를 그때그때"],
+ [3,"새로운 걸 배울 때는?","순서를 정해 차근차근 간다","흥미가 가는 부분부터 뛰어든다"]
+];
+// 10문항: 눈/귀 3, 혼자/함께 3, 원리/경험 2, 계획/흐름 2 (축이 섞이도록 번갈아 배치)
+const Q = [0,5,10,15,1,7,14,16,3,8].map(i => Q_ALL[i]);
+
+// 유형 정보: 코드 = V/A + S/G + L/E + P/F
+const T = {
+ VSLP:["🔧","정밀 정비사","매뉴얼을 끝까지 읽는 완벽주의 학습자","글로 정리하고 원리를 이해한 뒤 계획대로 차근차근 쌓아 가는 유형이에요. 정확도가 높고 한번 익히면 오래 가요. 다만 완벽하게 이해될 때까지 말하기를 미루지 않도록 주의!","Follow the checklist.","체크리스트를 따르세요."],
+ VSLF:["📖","매뉴얼 서퍼","끌리는 글을 파고드는 호기심 독서가","혼자 읽으며 원리를 파고들지만 순서는 자유로운 유형이에요. 관심 있는 주제에서는 깊이가 대단해요. 대신 복습 타이밍을 놓치기 쉬워요.","Check and verify.","확인하고 검증하세요."],
+ VSEP:["🗺️","비행 계획가","읽고 써 보며 계획대로 실전에 도전","글로 보고 직접 써 보면서 계획적으로 실력을 올리는 유형이에요. 목표를 정하면 꾸준히 해내요. 가끔은 계획에 없는 즉흥 대화도 해 보세요.","File a flight plan.","비행 계획서를 제출하세요."],
+ VSEF:["🪂","자유 비행 독서가","눈으로 읽으며 감으로 익히는 자유로운 영혼","글과 영상 자막을 보며 혼자 부딪히고 익혀요. 재미있는 자료만 만나면 폭발적으로 늘어요. 꾸준함을 만드는 작은 루틴이 필요해요.","Cleared to land.","착륙 허가."],
+ VGLP:["🛠️","팀 정비 리더","같이 정리하고 같이 해내는 체계형","친구들과 규칙을 정리하고 계획을 짜서 함께 성장하는 유형이에요. 설명해 주면서 실력이 가장 늘어요. 혼자 정리하는 시간도 조금 확보하면 좋아요.","Readback correct.","복창 맞습니다."],
+ VGLF:["🗼","스터디 관제사","모두의 질문을 정리해 주는 해결사","함께 공부하며 원리를 풀어 주는 걸 좋아해요. 분위기에 따라 에너지가 달라요. 시험 전에는 개인 계획표를 꼭 챙기세요.","Report when ready.","준비되면 보고하세요."],
+ VGEP:["🧭","크루 항로 설계자","같이 해 보며 계획을 이끄는 프로젝트형","글로 정리한 자료를 함께 쓰고 발표하며 배워요. 모둠 활동과 프로젝트에서 빛나요. 개인 암기 시간도 따로 필요해요.","Climb and maintain.","상승 후 유지하세요."],
+ VGEF:["📝","노트 공유 파일럿","보고 나누고 즐기는 분위기 메이커","친구들과 자료를 돌려 보고 퀴즈를 내며 배우는 유형이에요. 즐거울 때 가장 잘해요. 혼자 있어도 할 수 있는 습관을 만들어 보세요.","Copy that.","알겠습니다."],
+ ASLP:["🎧","이어폰 엔지니어","들으며 원리를 쌓는 집중형 학습자","오디오와 발음 규칙을 분석하고 계획대로 반복해요. 듣기와 발음의 정확도가 높아요. 읽기와 쓰기도 균형 있게 챙겨 보세요.","Say again.","다시 말씀해 주세요."],
+ ASLF:["🎙️","팟캐스트 글라이더","들리는 대로 스며드는 감성 학습자","혼자 편하게 듣다가 궁금한 부분만 원리를 찾아요. 귀가 빨리 트여요. 글로 정리하지 않으면 흩어지기 쉬워요.","Stand by.","대기하세요."],
+ ASEP:["🛫","쉐도잉 파일럿","듣고 따라 하며 계획적으로 훈련","원어민 소리를 따라 말하는 훈련을 꾸준히 하는 유형이에요. 말하기 실력이 안정적으로 늘어요. 가끔은 친구와 실전 대화로 확인해 보세요.","Cleared for takeoff.","이륙 허가."],
+ ASEF:["🎮","유튜브 서바이버","영상과 게임에서 영어를 흡수하는 체험형","혼자 영상, 게임, 음악으로 영어를 자연스럽게 주워 담는 유형이에요. 듣기와 표현력이 놀랍게 늘어요. 철자와 문법은 짧게 따로 점검해 주세요.","Roger.","수신했습니다."],
+ AGLP:["🧑‍✈️","교신 교관","말하며 가르치고 정리하는 리더","친구와 말로 설명하고 규칙을 점검하며 계획대로 가는 유형이에요. 가르치면서 가장 많이 배워요. 혼자 복습하는 시간도 꼭 챙기세요.","Wilco.","지시대로 하겠습니다."],
+ AGLF:["📡","토론 관제사","대화 속에서 원리를 건져 올리는 토론가","친구와 이야기하며 이해하는 유형이에요. 분위기가 맞으면 폭발적이에요. 대화 내용을 한 줄 메모로 남기면 완성!","Say intentions.","의도를 말씀하세요."],
+ AGEP:["🎤","팀 보이스 캡틴","함께 말하며 목표를 이끄는 실전파","역할극과 발표, 팀 프로젝트에서 에너지가 커요. 계획까지 있으니 추진력이 대단해요. 정확한 문장 점검도 가끔 해 주세요.","Affirmative.","그렇습니다."],
+ AGEF:["🕹️","게임 보이스챗 에이스","대화하며 몸으로 배우는 현장형","친구와 말하고 게임하며 영어를 가장 빠르게 배워요. 실전 감각이 최고예요. 기록과 복습 루틴만 더하면 무적!","Go around.","복행하세요."]
+};
+
+// 축별 맞춤 공부법
+const TIP = {
+ V:"📖 눈으로 배우는 사람: 색깔 펜으로 정리한 단어 카드, 자막 있는 영상, 영어 기사·웹툰 읽기가 잘 맞아요.",
+ A:"🎧 귀로 배우는 사람: 소리 내어 읽기, 쉐도잉, 팟캐스트, 노래, 녹음 반복 듣기가 잘 맞아요.",
+ S:"🧑 혼자 집중형: 하루 15분 개인 루틴을 정해 조용히 몰입하세요. 한 달에 한 번은 말하기로 확인해 보세요.",
+ G:"🤝 함께 성장형: 스터디 짝을 만들어 서로 문제를 내고 설명해 주세요. 설명해 주는 순간 내 것이 돼요.",
+ L:"🧩 원리 분석형: 틀린 문제는 오답 노트에 이유를 한 줄로 적으세요. 단, 완벽하지 않아도 일단 말해 보기!",
+ E:"🚀 경험 체득형: 영상, 게임, 대화처럼 실전 속에서 배우세요. 헷갈리는 문법만 따로 모아 5분씩 점검하면 좋아요.",
+ P:"🗓️ 계획 설계형: 주간 계획표와 체크리스트가 힘이 돼요. 계획이 틀어져도 리셋 버튼을 눌러 다시 시작하세요.",
+ F:"🌊 흐름 몰입형: 끌릴 때 몰입하되, '하루 10분 최소 목표' 하나만 정해 두면 꾸준함이 생겨요."
+};
+const AVI = {
+ V:"항공 영어: 정비 매뉴얼의 그림과 용어를 단어장처럼 만들어 보세요 (예: torque, bolt, inspection).",
+ A:"항공 영어: 관제 교신 영상(ATC)을 듣고 따라 말해 보세요 (예: Roger, Wilco, Say again).",
+ S:"",G:"",L:"",E:"",P:"",F:""
+};
+
+// ===== 유형별 일러스트 (직접 그린 SVG) =====
+const PAL = {
+ VSLP:["#1d4e89","#0b1630","#ffb703"], VSLF:["#3a2d7a","#0b1630","#ffb703"], VSEP:["#0f5e70","#0b1630","#ffb703"], VSEF:["#d9622b","#3a1d5a","#ffd166"],
+ VGLP:["#1d4e89","#0b1630","#ffb703"], VGLF:["#2b4a8f","#0b1630","#ffd166"], VGEP:["#0f6e5e","#0b1630","#ffb703"], VGEF:["#7a2d6a","#1b1040","#ffd166"],
+ ASLP:["#2d3f9a","#0b1630","#ffb703"], ASLF:["#5a2d9a","#0b1630","#ffb703"], ASEP:["#e07a3c","#1b2a52","#ffd166"], ASEF:["#1d1d5a","#0b0b2a","#80ed99"],
+ AGLP:["#1d4e89","#0b1630","#ffb703"], AGLF:["#0b3a3a","#06161a","#ffb703"], AGEP:["#b0304a","#2a0b30","#ffd166"], AGEF:["#2a1d7a","#0b0b2a","#ffb703"]
+};
+const gear = (cx,cy,r,n,col) => { const d = 2*Math.PI*r/(2*n);
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="16" stroke-dasharray="${d} ${d}"/><circle cx="${cx}" cy="${cy}" r="${r*0.38}" fill="#0b1630" fill-opacity=".75"/>`; };
+const person = (cx,cy,col) => `<circle cx="${cx}" cy="${cy-14}" r="11" fill="#ffd6a5"/><path d="M${cx-18} ${cy+20}a18 18 0 0 1 36 0z" fill="${col}"/>`;
+const BUBBLE = (x,y,fill) => `<path d="M${x} ${y}h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10h-45l-15 14v-14h-10a10 10 0 0 1-10-10v-30a10 10 0 0 1 10-10z" fill="${fill}"/>`;
+const M = {
+ VSLP:a=>`<rect x="140" y="50" width="120" height="160" rx="10" fill="#f4f7ff"/><rect x="175" y="42" width="50" height="20" rx="6" fill="#8aa0d6"/><g stroke="#2a3d73" stroke-width="6" stroke-linecap="round" fill="none"><path d="M158 95l8 8 14-16M158 135l8 8 14-16M158 175l8 8 14-16"/></g><g stroke="#b7c3e6" stroke-width="7" stroke-linecap="round"><path d="M195 95h50M195 135h50M195 175h38"/></g><g transform="translate(290 165) rotate(35)"><rect x="-6" y="-40" width="12" height="90" rx="6" fill="${a}"/><circle cx="0" cy="-44" r="16" fill="${a}"/><circle cx="0" cy="-48" r="6" fill="#0b1630"/></g>`,
+ VSLF:a=>`<path d="M200 80C170 62 130 62 100 75V200C130 188 170 188 200 205Z" fill="#f4f7ff"/><path d="M200 80C230 62 270 62 300 75V200C270 188 230 188 200 205Z" fill="#dfe7ff"/><g stroke="#9fb0d9" stroke-width="5" stroke-linecap="round" fill="none"><path d="M120 100c20-6 45-5 65 5M120 125c20-6 45-5 65 5M120 150c20-6 45-5 65 5M215 105c20-10 45-11 65-5M215 130c20-10 45-11 65-5"/></g><circle cx="285" cy="170" r="30" fill="#4cc9f0" fill-opacity=".3" stroke="${a}" stroke-width="9"/><path d="M307 193l28 28" stroke="${a}" stroke-width="10" stroke-linecap="round"/>`,
+ VSEP:a=>`<path d="M70 80l80-18 90 18 90-18v130l-90 18-90-18-80 18z" fill="#f4f7ff"/><path d="M150 62v130M240 80v130" stroke="#c9d4f2" stroke-width="3"/><path d="M105 165C150 100 190 190 230 135S280 110 300 120" stroke="#e63946" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round" fill="none"/><circle cx="105" cy="165" r="8" fill="#2a3d73"/><path d="M300 55c-14 0-22 10-22 22 0 16 22 36 22 36s22-20 22-36c0-12-8-22-22-22z" fill="${a}"/><circle cx="300" cy="77" r="8" fill="#0b1630"/>`,
+ VSEF:a=>`<path d="M105 120A95 80 0 0 1 295 120Q272 106 250 120Q225 106 200 120Q175 106 150 120Q128 106 105 120Z" fill="${a}"/><path d="M200 40V118M150 52L150 118M250 52L250 118" stroke="#0b1630" stroke-opacity=".25" stroke-width="3"/><path d="M105 120L192 192M295 120L208 192M200 120V190M150 120L196 190M250 120L204 190" stroke="#fff" stroke-width="2" stroke-opacity=".85"/><circle cx="200" cy="203" r="11" fill="#ffd6a5"/><rect x="189" y="214" width="22" height="28" rx="8" fill="#4cc9f0"/><rect x="212" y="220" width="18" height="13" rx="2" fill="#fff" transform="rotate(-12 221 226)"/>`,
+ VGLP:a=>`${gear(165,120,50,10,a)}${gear(255,150,36,8,"#4cc9f0")}${person(100,210,"#80ed99")}${person(300,215,"#ffd166")}`,
+ VGLF:a=>`<rect x="180" y="110" width="40" height="110" fill="#c9d4f2"/><path d="M150 70h100l-12 40h-76z" fill="#2a3d73"/><path d="M158 74h84l-8 28h-68z" fill="#4cc9f0" fill-opacity=".7"/><rect x="144" y="62" width="112" height="10" rx="4" fill="${a}"/><path d="M200 62V30" stroke="#fff" stroke-width="4"/><circle cx="200" cy="27" r="5" fill="#e63946"/><g fill="#2a3d73"><rect x="188" y="130" width="8" height="12"/><rect x="204" y="130" width="8" height="12"/><rect x="188" y="160" width="8" height="12"/><rect x="204" y="160" width="8" height="12"/></g><rect x="60" y="220" width="280" height="8" rx="4" fill="#0b1630" opacity=".5"/><g stroke="${a}" fill="none" stroke-width="4" stroke-linecap="round"><path d="M130 55a50 50 0 0 0 0 40M110 45a75 75 0 0 0 0 60M270 55a50 50 0 0 1 0 40M290 45a75 75 0 0 1 0 60"/></g>`,
+ VGEP:a=>`<circle cx="200" cy="135" r="85" fill="#f4f7ff" stroke="${a}" stroke-width="10"/><circle cx="200" cy="135" r="68" fill="none" stroke="#c9d4f2" stroke-width="3"/><g stroke="#2a3d73" stroke-width="4" stroke-linecap="round"><path d="M200 75v10M200 185v10M140 135h10M250 135h10"/></g><path d="M200 135L220 135 L200 82 L180 135Z" fill="#e63946" transform="rotate(35 200 135)"/><path d="M200 135L220 135 L200 188 L180 135Z" fill="#2a3d73" transform="rotate(35 200 135)"/><circle cx="200" cy="135" r="7" fill="#fff" stroke="#2a3d73" stroke-width="3"/>`,
+ VGEF:a=>`<g transform="rotate(-8 140 120)"><rect x="90" y="70" width="100" height="100" rx="8" fill="${a}"/><path d="M106 100h66M106 120h66M106 140h40" stroke="#0b1630" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(6 250 130)"><rect x="205" y="90" width="100" height="100" rx="8" fill="#80ed99"/><path d="M221 120h66M221 140h66M221 160h40" stroke="#0b1630" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(-3 200 190)"><rect x="150" y="150" width="100" height="85" rx="8" fill="#4cc9f0"/><path d="M166 180h66M166 200h40" stroke="#0b1630" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/></g>${BUBBLE(290,35,"#fff")}<g fill="#2a3d73"><circle cx="305" cy="65" r="5"/><circle cx="320" cy="65" r="5"/><circle cx="335" cy="65" r="5"/></g>`,
+ ASLP:a=>`<path d="M115 160V135a85 85 0 0 1 170 0v25" fill="none" stroke="${a}" stroke-width="16" stroke-linecap="round"/><rect x="95" y="145" width="42" height="75" rx="18" fill="#f4f7ff"/><rect x="263" y="145" width="42" height="75" rx="18" fill="#f4f7ff"/><rect x="105" y="160" width="22" height="45" rx="10" fill="#2a3d73"/><rect x="273" y="160" width="22" height="45" rx="10" fill="#2a3d73"/><g fill="#4cc9f0"><rect x="165" y="150" width="10" height="40" rx="4"/><rect x="183" y="130" width="10" height="60" rx="4"/><rect x="201" y="140" width="10" height="50" rx="4"/><rect x="219" y="160" width="10" height="30" rx="4"/></g><g stroke="#4cc9f0" stroke-width="5" stroke-linecap="round" fill="none"><path d="M70 170a28 28 0 0 0 0 30M52 160a46 46 0 0 0 0 50M330 170a28 28 0 0 1 0 30M348 160a46 46 0 0 1 0 50"/></g>`,
+ ASLF:a=>`<rect x="170" y="45" width="60" height="110" rx="30" fill="#f4f7ff"/><path d="M170 80h60M170 100h60M170 120h60" stroke="#c9d4f2" stroke-width="4"/><path d="M140 120a60 60 0 0 0 120 0" fill="none" stroke="${a}" stroke-width="10" stroke-linecap="round"/><path d="M200 180v35M165 220h70" stroke="${a}" stroke-width="10" stroke-linecap="round"/><g stroke="#4cc9f0" stroke-width="5" stroke-linecap="round" fill="none"><path d="M110 80a50 50 0 0 0 0 50M85 65a80 80 0 0 0 0 80M290 80a50 50 0 0 1 0 50M315 65a80 80 0 0 1 0 80"/></g>`,
+ ASEP:a=>`<path d="M30 245L170 160H230L370 245Z" fill="#1b2a52"/><path d="M200 242V228M200 214V200M200 186V172" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g transform="translate(215 100) rotate(-22)"><path d="M-70 0Q-60 -14 -30 -14H60Q90 -14 100 0Q90 14 60 14H-30Q-60 14 -70 0Z" fill="#f4f7ff"/><path d="M-10 -2L-40 -50H-22L30 -2Z" fill="${a}"/><path d="M-10 2L-40 50H-22L30 2Z" fill="${a}"/><path d="M-60 -4L-72 -30H-58L-40 -4Z" fill="${a}"/><circle cx="70" cy="-3" r="4" fill="#4cc9f0"/></g>`,
+ ASEF:a=>`<circle cx="200" cy="70" r="36" fill="#4cc9f0"/><path d="M190 52l28 18-28 18z" fill="#fff"/><path d="M130 130H270q30 0 45 50q5 25-18 25q-18 0-30-22H133q-12 22-30 22q-23 0-18-25q15-50 45-50z" fill="#f4f7ff"/><path d="M130 165h10v-10h10v10h10v10h-10v10h-10v-10h-10z" fill="#2a3d73"/><circle cx="258" cy="155" r="8" fill="#e63946"/><circle cx="278" cy="170" r="8" fill="#ffb703"/><circle cx="238" cy="170" r="8" fill="#4cc9f0"/><circle cx="258" cy="185" r="8" fill="#80ed99"/>`,
+ AGLP:a=>`<path d="M70 50h150a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14H120l-28 24v-24H70a14 14 0 0 1-14-14V64a14 14 0 0 1 14-14z" fill="#f4f7ff"/><text x="145" y="92" text-anchor="middle" font-size="26" font-weight="700" fill="#2a3d73" font-family="sans-serif">Say again?</text><path d="M180 140h150a14 14 0 0 1 14 14v40a14 14 0 0 1-14 14h-22v24l-28-24H180a14 14 0 0 1-14-14v-40a14 14 0 0 1 14-14z" fill="${a}"/><text x="255" y="182" text-anchor="middle" font-size="26" font-weight="700" fill="#1a1a1a" font-family="sans-serif">Roger!</text>`,
+ AGLF:a=>`<circle cx="200" cy="135" r="90" fill="#0b2a2a" stroke="#80ed99" stroke-width="6"/><g fill="none" stroke="#80ed99" stroke-opacity=".5" stroke-width="2"><circle cx="200" cy="135" r="60"/><circle cx="200" cy="135" r="30"/><path d="M200 45v180M110 135h180"/></g><path d="M200 135L200 45A90 90 0 0 1 263.6 71.4Z" fill="#80ed99" fill-opacity=".35"/><path d="M200 135L200 45" stroke="#80ed99" stroke-width="3"/><circle cx="240" cy="95" r="6" fill="${a}"/><circle cx="160" cy="170" r="5" fill="${a}"/><circle cx="235" cy="180" r="5" fill="${a}"/>`,
+ AGEP:a=>`<path d="M110 105h50l100-45v150l-100-45h-50z" fill="${a}"/><rect x="95" y="100" width="28" height="70" rx="8" fill="#f4f7ff"/><rect x="140" y="165" width="24" height="42" rx="6" fill="#f4f7ff"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M285 100a40 40 0 0 1 0 70M310 80a70 70 0 0 1 0 110"/></g><g fill="#fff"><path d="M70 50l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/><path d="M335 40l3 8 8 1-6 5 2 8-7-5-7 5 2-8-6-5 8-1z"/></g>`,
+ AGEF:a=>`<ellipse cx="200" cy="205" rx="95" ry="28" fill="#2a3d73"/><rect x="105" y="170" width="190" height="35" fill="#2a3d73"/><ellipse cx="200" cy="170" rx="95" ry="28" fill="#3b57a6"/><circle cx="135" cy="172" r="7" fill="#e63946"/><circle cx="265" cy="172" r="7" fill="#80ed99"/><rect x="190" y="85" width="20" height="90" rx="10" fill="#c9d4f2"/><circle cx="200" cy="75" r="30" fill="#e63946"/><circle cx="190" cy="65" r="8" fill="#fff" fill-opacity=".5"/>${BUBBLE(270,40,a)}<text x="305" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="#1a1a1a" font-family="sans-serif">GG</text>`
+};
+function art(code){
+  const p = PAL[code];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 400 260"><defs><linearGradient id="g${code}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="400" height="260" rx="22" fill="url(#g${code})"/><g fill="#fff" opacity=".12"><ellipse cx="60" cy="60" rx="45" ry="14"/><ellipse cx="85" cy="50" rx="30" ry="14"/><ellipse cx="335" cy="215" rx="50" ry="15"/><ellipse cx="305" cy="205" rx="30" ry="13"/></g><g fill="#fff" opacity=".6"><circle cx="30" cy="30" r="1.8"/><circle cx="370" cy="25" r="1.5"/><circle cx="360" cy="120" r="1.6"/><circle cx="25" cy="150" r="1.4"/><circle cx="50" cy="235" r="1.8"/></g>${M[code](p[2])}</svg>`;
+}
+
+const $ = id => document.getElementById(id);
+let idx = 0, ans = new Array(Q.length).fill(null);
+
+function show(id){ ["intro","quiz","result"].forEach(s => $(s).classList.toggle("hide", s!==id)); window.scrollTo(0,0); }
+
+function render(){
+  const q = Q[idx];
+  $("qnum").textContent = "Q" + (idx+1) + " / " + Q.length;
+  $("progBar").style.width = (idx/Q.length*100) + "%";
+  $("qtext").textContent = q[1];
+  $("backBtn").style.visibility = idx===0 ? "hidden" : "visible";
+  const box = $("opts"); box.innerHTML = "";
+  [2,3].forEach((k,i) => {
+    const b = document.createElement("button");
+    b.className = "opt" + (ans[idx]===i ? " sel" : "");
+    b.textContent = (i===0?"A. ":"B. ") + q[k];
+    b.onclick = () => pick(i);
+    box.appendChild(b);
+  });
+}
+function pick(i){
+  ans[idx] = i;
+  setTimeout(() => {
+    if (idx < Q.length-1){ idx++; render(); } else { finish(); }
+  }, 180);
+  [...$("opts").children].forEach((c,k) => c.classList.toggle("sel", k===i));
+}
+
+function finish(){
+  $("progBar").style.width = "100%";
+  const cnt = [[0,0],[0,0],[0,0],[0,0]];
+  Q.forEach((q,n) => { cnt[q[0]][ans[n]]++; });
+  let code = "";
+  // 2문항 축에서 동점이면 그 축의 첫 번째 질문 답을 따름
+  const first = [null,null,null,null];
+  Q.forEach((q,n) => { if (first[q[0]] === null) first[q[0]] = ans[n]; });
+  cnt.forEach((c,a) => { code += AX[a][c[0] > c[1] ? 0 : c[0] < c[1] ? 1 : first[a]]; });
+  renderResult(code, cnt);
+  show("result");
+}
+
+function renderResult(code, cnt){
+  const t = T[code];
+  const L = code.split("");
+  const bars = cnt.map((c,a) => {
+    const tot = c[0]+c[1], p0 = Math.round(c[0]/tot*100), p1 = 100-p0;
+    return `<div class="bar"><div class="l"><span>${AX[a][0]} ${AXN[a][0]} ${p0}%</span><span>${p1}% ${AXN[a][1]} ${AX[a][1]}</span></div><div class="t"><i style="width:${p0}%"></i><i style="width:${p1}%"></i></div></div>`;
+  }).join("");
+  const grid = Object.keys(T).map(k => `<div class="${k===code?"me":""}"><b>${k}</b> ${T[k][0]} ${T[k][1]}</div>`).join("");
+  const aviation = L[0]==="V" ? AVI.V : AVI.A;
+  const shareText = `나의 영어 학습유형은 ${code} ${t[0]} ${t[1]}! (${t[2]})`;
+  $("result").innerHTML = `
+    <div class="res-head">
+      <span class="tag">MY ENGLISH FLIGHT TYPE</span>
+      <div class="art">${art(code)}</div>
+      <p class="code">${code}</p>
+      <h2>${t[1]}</h2>
+      <p class="mut">${t[2]}</p>
+    </div>
+    <div class="sec"><p>${t[3]}</p></div>
+    <div class="sec"><h3>📊 나의 성향 그래프</h3>${bars}</div>
+    <div class="sec"><h3>🛠️ 나에게 맞는 공부법</h3><ul>${L.map(x=>`<li>${TIP[x]}</li>`).join("")}</ul></div>
+    <div class="sec"><h3>🛩️ 항공고 학생을 위한 한마디</h3>
+      <div class="phrase"><b>${t[4]}</b><br><span class="mut">${t[5]}</span></div>
+      <p class="mut" style="margin:10px 0 0">${aviation}</p>
+    </div>
+    <div class="sec"><h3>🗂️ 16가지 유형 한눈에 보기</h3><div class="grid">${grid}</div></div>
+    <textarea class="cp" id="cpText" readonly>${shareText}</textarea>
+    <button class="btn" id="saveBtn">🖼️ 결과 이미지 저장하기</button>
+    <button class="btn" id="shareBtn" style="background:var(--acc2)">📤 친구에게 공유하기</button>
+    <button class="btn ghost" id="copyBtn">📋 결과 문구 복사하기</button>
+    <button class="btn ghost" id="retryBtn">🔄 다시 테스트하기</button>
+    <div class="toast" id="toast"></div>
+    <div id="imgBox"></div>`;
+  const toast = m => { $("toast").textContent = m; };
+  const copyText = async () => {
+    try { await navigator.clipboard.writeText(shareText); toast("복사됐어요!"); return true; }
+    catch(e){ $("cpText").select(); toast("위 문구를 길게 눌러 복사해 주세요."); return false; }
+  };
+  $("copyBtn").onclick = copyText;
+  $("saveBtn").onclick = async () => {
+    const blob = await cardBlob(code, cnt);
+    const url = URL.createObjectURL(blob);
+    // 1) 파일 다운로드 시도
+    const a = document.createElement("a");
+    a.href = url; a.download = "my-english-type-" + code + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    // 2) 다운로드가 막힌 환경을 위해 이미지도 아래에 보여 줌
+    $("imgBox").innerHTML = `<p class="mut" style="text-align:center;margin:14px 0 6px">저장이 안 되면 아래 이미지를 길게 눌러 저장하세요 👇</p><img src="${url}" alt="나의 영어 학습유형 결과 카드" style="width:100%;border-radius:14px;border:1px solid var(--line)">`;
+    toast("이미지를 만들었어요!");
+  };
+  $("shareBtn").onclick = async () => {
+    try {
+      if (navigator.share) {
+        const blob = await cardBlob(code, cnt);
+        const file = new File([blob], "my-english-type-" + code + ".png", {type:"image/png"});
+        if (navigator.canShare && navigator.canShare({files:[file]})) {
+          await navigator.share({title:"영어 학습유형 테스트", text:shareText, files:[file]});
+        } else {
+          await navigator.share({title:"영어 학습유형 테스트", text:shareText});
+        }
+        toast("공유했어요!");
+        return;
+      }
+    } catch(e) { if (e && e.name === "AbortError") return; }
+    await copyText();
+    toast("공유 기능이 없어 문구를 복사했어요. 메신저에 붙여넣기 하세요!");
+  };
+  $("retryBtn").onclick = reset;
+}
+
+// 결과 카드 이미지(PNG) 만들기
+function wrapText(ctx, text, x, y, maxW, lh){
+  let line = "";
+  for (const ch of text) {
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, y); line = ch; y += lh; }
+    else line = test;
+  }
+  if (line) { ctx.fillText(line, x, y); y += lh; }
+  return y;
+}
+async function cardBlob(code, cnt){
+  const t = T[code], W = 1080, H = 2000;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#1c3270"); g.addColorStop(1,"#0b1630");
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+  x.textAlign = "center"; x.textBaseline = "alphabetic";
+  const F = "-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif";
+  x.fillStyle = "#ffb703"; x.font = "700 30px " + F; x.fillText("ENGLISH FLIGHT TYPE", W/2, 80);
+  try {
+    const img = new Image();
+    await new Promise((ok,no) => { img.onload = ok; img.onerror = no; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(art(code)); });
+    x.drawImage(img, 120, 110, 840, 546);
+  } catch(e) { x.font = "160px " + F; x.fillStyle = "#fff"; x.fillText(t[0], W/2, 290); }
+  x.fillStyle = "#ffb703"; x.font = "800 130px " + F; x.fillText(code.split("").join(" "), W/2, 810);
+  x.fillStyle = "#eef3ff"; x.font = "800 64px " + F; x.fillText(t[1], W/2, 900);
+  x.fillStyle = "#9fb0d9"; x.font = "400 34px " + F; x.fillText(t[2], W/2, 960);
+  // 막대 그래프
+  let y = 1060;
+  cnt.forEach((cc,a) => {
+    const tot = cc[0]+cc[1], p0 = cc[0]/tot, bx = 120, bw = W-240;
+    x.textAlign = "left"; x.fillStyle = "#eef3ff"; x.font = "600 30px " + F;
+    x.fillText(AX[a][0] + " " + AXN[a][0] + " " + Math.round(p0*100) + "%", bx, y);
+    x.textAlign = "right";
+    x.fillText(Math.round((1-p0)*100) + "% " + AXN[a][1] + " " + AX[a][1], bx+bw, y);
+    y += 20;
+    x.fillStyle = "#12214a"; x.fillRect(bx, y, bw, 22);
+    x.fillStyle = "#4cc9f0"; x.fillRect(bx, y, bw*p0, 22);
+    x.fillStyle = "#ffb703"; x.fillRect(bx+bw*p0, y, bw*(1-p0), 22);
+    y += 85;
+  });
+  // 설명
+  x.textAlign = "left"; x.fillStyle = "#cdd8f5"; x.font = "400 32px " + F;
+  y = wrapText(x, t[3], 120, y + 10, W-240, 50);
+  // 항공 한마디
+  y += 20;
+  x.fillStyle = "#12214a"; x.fillRect(120, y, W-240, 130);
+  x.fillStyle = "#ffb703"; x.fillRect(120, y, 8, 130);
+  x.fillStyle = "#eef3ff"; x.font = "700 40px " + F; x.fillText(t[4], 155, y+55);
+  x.fillStyle = "#9fb0d9"; x.font = "400 30px " + F; x.fillText(t[5], 155, y+100);
+  x.textAlign = "center"; x.fillStyle = "#6f82b5"; x.font = "400 26px " + F;
+  x.fillText("나의 영어 학습유형 테스트 ✈️", W/2, H-50);
+  return new Promise(res => c.toBlob(res, "image/png"));
+}
+
+function reset(){ idx = 0; ans = new Array(Q.length).fill(null); render(); show("quiz"); }
+$("startBtn").onclick = reset;
+$("backBtn").onclick = () => { if (idx>0){ idx--; render(); } };
+</script>
+</body>
+</html>
